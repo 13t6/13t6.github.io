@@ -53,8 +53,7 @@ window.PROFILE = {
   contactText: "Bạn có việc, dự án hay chỉ muốn trao đổi? Cứ nhắn cho mình.",
   contacts: [
     { label: "GitHub", value: "github.com/13t6", url: "https://github.com/13t6", icon: "github" },
-    { label: "Email", value: "hnffcocga@gmail.com", url: "mailto:hnffcocga@gmail.com", icon: "mail" },
-    { label: "Zalo / Facebook", value: "SĐT:0382123772", url: "", icon: "chat" }
+    { label: "Facebook", value: "facebook.com/h13t6", url: "https://www.facebook.com/h13t6", icon: "facebook" }
   ],
 
   footer: "Làm bằng HTML, CSS và JavaScript thuần."
