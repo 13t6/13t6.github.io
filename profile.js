@@ -40,6 +40,7 @@ window.PROFILE = {
       icon: "laptop",
       desc: "Ứng dụng tuỳ biến giao diện Windows viết bằng Rust, tích hợp nhiều tính năng giúp màn hình của bạn đẹp và tiện hơn.",
       tags: ["Rust", "Windows", "Tuỳ biến giao diện"],
+      repo: "https://github.com/13t6/Vire",
       links: [
         { label: "Mã nguồn trên GitHub", url: "https://github.com/13t6/Vire" },
         { label: "Tải về", url: "https://github.com/13t6/Vire/releases/latest" }

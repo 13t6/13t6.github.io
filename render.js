@@ -55,6 +55,14 @@
       links.append(b);
     });
     a.append(top, el('p', 'desc', p.desc), tags, links); grid.append(a);
+    if (p.repo) {
+      a.classList.add('clickable');
+      a.tabIndex = 0; a.setAttribute('role', 'link');
+      a.setAttribute('aria-label', p.title + ': mở repo trên GitHub'); a.title = 'Mở repo trên GitHub';
+      const open = () => window.open(p.repo, '_blank', 'noopener,noreferrer');
+      a.addEventListener('click', (e) => { if (!e.target.closest('a')) open(); });
+      a.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === a) open(); });
+    }
   });
 
   const groups = $('skillGroups');
