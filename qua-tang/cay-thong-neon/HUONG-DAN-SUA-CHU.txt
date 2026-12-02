@@ -1,0 +1,30 @@
+CÂY THÔNG NEON – HƯỚNG DẪN SỬA LỜI CHÚC (không cần biết code)
+==============================================================
+
+1. Giải nén file .zip vừa tải về (chuột phải > Extract All / Giải nén tất cả).
+
+2. Trong thư mục vừa giải nén, chuột phải vào file  index.html
+   > Open with (Mở bằng) > Notepad.
+
+3. Ngay đầu file có khối chữ "SỬA CHỮ Ở ĐÂY". Chỉ sửa chữ nằm GIỮA HAI DẤU NGOẶC KÉP.
+   Ví dụ muốn đổi người nhận:
+       guiToi: "GỬI: người thương của tôi",
+   sửa thành:
+       guiToi: "GỬI: tên người nhận",
+
+   Lưu ý:
+   - Giữ nguyên dấu ngoặc kép  "  và dấu phẩy  ,  ở cuối dòng.
+   - Không gõ thêm dấu ngoặc kép " bên trong câu.
+   - Muốn thêm một dòng lời chúc: chép thêm một dòng giống dòng cũ, kể cả dấu phẩy cuối.
+
+4. Bấm Ctrl + S để lưu. Đóng Notepad.
+
+5. Nhấp đúp vào index.html để mở bằng trình duyệt và xem thử.
+   Nếu trang trắng: có thể bạn lỡ xoá mất dấu ngoặc kép hoặc dấu phẩy, hãy mở lại và kiểm tra.
+
+6. Tặng quà: gửi cả thư mục (nén lại thành .zip) cho người nhận và dặn họ mở file index.html.
+
+Muốn có nhạc nền (tuỳ chọn): chép một file nhạc .mp3 của bạn vào cùng thư mục với index.html
+và đổi tên file nhạc thành  nhac-giang-sinh.mp3 . Không có file nhạc thì nút "Nhạc" tự ẩn.
+
+Mẹo: bấm vào hộp quà dưới gốc cây để hiện câu chúc ngẫu nhiên.

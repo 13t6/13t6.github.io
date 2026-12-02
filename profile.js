@@ -48,6 +48,27 @@ window.PROFILE = {
     }
   ],
 
+  // Web trang trí miễn phí (tab "Quà tặng"). Thêm mẫu mới: chép nguyên một khối { ... } rồi sửa.
+  giftsIntro: "Các trang web trang trí miễn phí: xem thử, tải về, sửa lời chúc bằng Notepad rồi đem tặng. Không cần biết code.",
+  gifts: [
+    {
+      title: "Cây Thông Neon",
+      desc: "Cây thông Giáng Sinh mọc dần từ gốc lên ngọn, dải LED xoắn chạy lên ngôi sao, cực quang và mặt nước phản chiếu, kèm tấm thiệp lời chúc. Bấm vào hộp quà để hiện câu chúc ngẫu nhiên.",
+      tags: ["Giáng Sinh", "1 file HTML", "Thêm nhạc tuỳ ý"],
+      preview: "qua-tang/xem-truoc/cay-thong-neon.jpg",
+      demo: "qua-tang/cay-thong-neon/",
+      download: "qua-tang/cay-thong-neon.zip",
+      source: "https://github.com/13t6/13t6.github.io/tree/main/qua-tang/cay-thong-neon",
+      guide: [
+        "Bấm “Tải về”, rồi giải nén file .zip (chuột phải > Extract All).",
+        "Chuột phải vào file index.html > Open with > Notepad.",
+        "Ngay đầu file có khối “SỬA CHỮ Ở ĐÂY”: chỉ sửa chữ nằm giữa hai dấu ngoặc kép, ví dụ \"GỬI: người thương của tôi\" thành \"GỬI: tên người nhận\".",
+        "Bấm Ctrl + S để lưu, rồi nhấp đúp index.html để xem thử.",
+        "Nén cả thư mục lại và gửi cho người nhận, dặn họ mở file index.html."
+      ]
+    }
+  ],
+
   skills: [
     { group: "Lập trình", items: ["Rust", "Tauri", "JavaScript", "HTML / CSS", "Python"] },
     { group: "Công cụ", items: ["Git & GitHub", "FFmpeg", "ADB / scrcpy", "GitHub Actions"] },

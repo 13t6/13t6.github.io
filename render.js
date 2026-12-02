@@ -116,6 +116,51 @@
     grid.append(a);
   });
 
+  // ---- gifts: free decorative web pages ----
+  const giftGrid = $('giftGrid');
+  const giftSection = $('gifts');
+  if (!(P.gifts || []).length) {
+    if (giftSection) giftSection.remove();
+    const navGift = document.querySelector('.nav-links a[href="#gifts"]'); if (navGift) navGift.remove();
+  } else {
+    setText('giftsIntro', P.giftsIntro);
+    const ext = (a) => { a.target = '_blank'; a.rel = 'noopener noreferrer'; };
+    P.gifts.forEach((g, gi) => {
+      const card = el('article', 'gift reveal');
+      // preview (click = open live demo)
+      const shot = el(g.demo ? 'a' : 'div', 'gift-shot');
+      if (g.demo) { shot.href = g.demo; ext(shot); shot.setAttribute('aria-label', 'Xem thử ' + g.title); }
+      if (g.preview) {
+        const img = document.createElement('img');
+        img.src = g.preview; img.alt = 'Ảnh xem trước: ' + g.title; img.loading = 'lazy'; img.decoding = 'async';
+        img.width = 800; img.height = 500;
+        shot.append(img);
+      }
+      if (g.demo) { const play = el('span', 'gift-play'); play.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Xem thử</span>'; shot.append(play); }
+      const body = el('div', 'gift-body');
+      body.append(el('h3', 'gift-title', g.title), el('p', 'gift-desc', g.desc));
+      const tags = el('ul', 'tags'); (g.tags || []).forEach((t) => tags.append(el('li', 'tag', t))); body.append(tags);
+      const acts = el('div', 'gift-actions');
+      if (g.demo) { const a = el('a', 'btn btn-primary btn-md', 'Xem thử'); a.href = g.demo; ext(a); acts.append(a); }
+      if (g.download) {
+        const a = el('a', 'btn btn-ghost btn-md'); a.href = g.download; a.setAttribute('download', '');
+        a.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Tải về (.zip)</span>';
+        acts.append(a);
+      }
+      if (g.source) { const a = el('a', 'link-btn', 'Mã nguồn trên GitHub'); a.href = g.source; ext(a); a.insertAdjacentHTML('beforeend', svg(ICONS.arrow, 14)); acts.append(a); }
+      body.append(acts);
+      if ((g.guide || []).length) {
+        const det = el('details', 'gift-guide');
+        const sum = el('summary', '', 'Cách sửa lời chúc (không cần biết code)');
+        const ol = el('ol'); g.guide.forEach((s) => ol.append(el('li', '', s)));
+        det.append(sum, ol); body.append(det);
+      }
+      card.append(shot, body);
+      giftGrid.append(card);
+      if (gi === 0 && P.gifts.length === 1) card.classList.add('gift-solo');
+    });
+  }
+
   // ---- skills ----
   const groups = $('skillGroups');
   (P.skills || []).forEach((g, i) => {
