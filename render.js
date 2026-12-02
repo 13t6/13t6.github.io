@@ -128,26 +128,56 @@
     P.gifts.forEach((g, gi) => {
       const card = el('article', 'gift reveal');
       // preview (click = open live demo)
-      const shot = el(g.demo ? 'a' : 'div', 'gift-shot');
-      if (g.demo) { shot.href = g.demo; ext(shot); shot.setAttribute('aria-label', 'Xem thử ' + g.title); }
-      if (g.preview) {
-        const img = document.createElement('img');
-        img.src = g.preview; img.alt = 'Ảnh xem trước: ' + g.title; img.loading = 'lazy'; img.decoding = 'async';
+      const opts = (g.options || []).filter((o) => o && o.label);   // các kiểu để chọn (vd. Kiểu 1 / Kiểu 2)
+      const first = opts[0] || {};
+      const demoOf = (o) => (o && o.demo) || g.demo || '';
+      const previewOf = (o) => (o && o.preview) || g.preview || '';
+      const hasDemo = Boolean(demoOf(first) || opts.some((o) => demoOf(o)));
+      const shot = el(hasDemo ? 'a' : 'div', 'gift-shot');
+      if (hasDemo) { shot.href = demoOf(first); ext(shot); shot.setAttribute('aria-label', 'Xem thử ' + (g.title || '')); }
+      let img = null;
+      if (previewOf(first) || opts.some((o) => previewOf(o))) {
+        img = document.createElement('img');
+        img.src = previewOf(first); img.alt = 'Ảnh xem trước: ' + (g.title || '') + (opts[0] ? ' – ' + opts[0].label : ''); img.loading = 'lazy'; img.decoding = 'async';
         img.width = 800; img.height = 500;
         shot.append(img);
       }
-      if (g.demo) { const play = el('span', 'gift-play'); play.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Xem thử</span>'; shot.append(play); }
+      if (hasDemo) { const play = el('span', 'gift-play'); play.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Xem thử</span>'; shot.append(play); }
       const body = el('div', 'gift-body');
       body.append(el('h3', 'gift-title', g.title), el('p', 'gift-desc', g.desc));
       const tags = el('ul', 'tags'); (g.tags || []).forEach((t) => tags.append(el('li', 'tag', t))); body.append(tags);
       const acts = el('div', 'gift-actions');
-      if (g.demo) { const a = el('a', 'btn btn-primary btn-md', 'Xem thử'); a.href = g.demo; ext(a); acts.append(a); }
+      let demoBtn = null;
+      if (hasDemo) { demoBtn = el('a', 'btn btn-primary btn-md', 'Xem thử'); demoBtn.href = demoOf(first); ext(demoBtn); acts.append(demoBtn); }
       if (g.download) {
         const a = el('a', 'btn btn-ghost btn-md'); a.href = g.download; a.setAttribute('download', '');
         a.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Tải về (.zip)</span>';
         acts.append(a);
       }
       if (g.source) { const a = el('a', 'link-btn', 'Mã nguồn trên GitHub'); a.href = g.source; ext(a); a.insertAdjacentHTML('beforeend', svg(ICONS.arrow, 14)); acts.append(a); }
+      // chọn kiểu ngay trên thẻ: đổi ảnh xem trước và link "Xem thử"
+      if (opts.length > 1) {
+        const pick = el('div', 'gift-options'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Chọn kiểu ' + g.title);
+        pick.append(el('span', 'gift-options-label', 'Chọn kiểu:'));
+        const btns = opts.map((o, i) => {
+          const b = el('button', 'opt', o.label); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
+          // tải sẵn ảnh các kiểu còn lại khi người xem chạm vào cụm nút, để đổi kiểu không bị chớp
+          if (i > 0 && previewOf(o)) pick.addEventListener('pointerenter', () => { new Image().src = previewOf(o); }, { once: true });
+          b.addEventListener('click', () => {
+            btns.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+            const p = previewOf(o);
+            if (img && p && img.getAttribute('src') !== p) {   // cùng ảnh thì không đổi, tránh kẹt hiệu ứng mờ
+              img.classList.add('swapping');
+              img.onload = img.onerror = () => img.classList.remove('swapping');
+              img.src = p; img.alt = 'Ảnh xem trước: ' + (g.title || '') + ' – ' + o.label;
+            }
+            if (hasDemo) { shot.href = demoOf(o); if (demoBtn) demoBtn.href = demoOf(o); }
+          });
+          return b;
+        });
+        btns.forEach((b) => pick.append(b));
+        body.append(pick);
+      }
       body.append(acts);
       if ((g.guide || []).length) {
         const det = el('details', 'gift-guide');

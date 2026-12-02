@@ -53,18 +53,22 @@ window.PROFILE = {
   gifts: [
     {
       title: "Cây Thông Neon",
-      desc: "Cây thông Giáng Sinh mọc dần từ gốc lên ngọn, dải LED xoắn chạy lên ngôi sao, cực quang và mặt nước phản chiếu, kèm tấm thiệp lời chúc. Bấm vào hộp quà để hiện câu chúc ngẫu nhiên.",
-      tags: ["Giáng Sinh", "1 file HTML", "Thêm nhạc tuỳ ý"],
+      desc: "Cây thông Giáng Sinh mọc dần từ gốc lên ngọn, dải LED xoắn chạy lên ngôi sao, cực quang và mặt nước phản chiếu, kèm tấm thiệp lời chúc. Có 2 kiểu để chọn, đổi ngay trong trang. Bấm vào hộp quà để hiện câu chúc ngẫu nhiên.",
+      tags: ["Giáng Sinh", "2 kiểu", "Sửa chữ ở 1 file", "Thêm nhạc tuỳ ý"],
+      options: [
+        { label: "Kiểu 1 · hồng", preview: "https://13t6.github.io/qua_tang/xem-truoc/cay-thong-neon.jpg", demo: "https://13t6.github.io/qua_tang/cay-thong-neon/#1" },
+        { label: "Kiểu 2 · xanh", preview: "https://13t6.github.io/qua_tang/xem-truoc/cay-thong-neon-2.jpg", demo: "https://13t6.github.io/qua_tang/cay-thong-neon/#2" }
+      ],
       preview: "https://13t6.github.io/qua_tang/xem-truoc/cay-thong-neon.jpg",
       demo: "https://13t6.github.io/qua_tang/cay-thong-neon/",
       download: "https://13t6.github.io/qua_tang/cay-thong-neon.zip",
       source: "https://github.com/13t6/qua_tang/tree/main/cay-thong-neon",
       guide: [
         "Bấm “Tải về”, rồi giải nén file .zip (chuột phải > Extract All).",
-        "Chuột phải vào file index.html > Open with > Notepad.",
-        "Ngay đầu file có khối “SỬA CHỮ Ở ĐÂY”: chỉ sửa chữ nằm giữa hai dấu ngoặc kép, ví dụ \"GỬI: người thương của tôi\" thành \"GỬI: tên người nhận\".",
-        "Bấm Ctrl + S để lưu, rồi nhấp đúp index.html để xem thử.",
-        "Nén cả thư mục lại và gửi cho người nhận, dặn họ mở file index.html."
+        "Chuột phải vào file noi-dung.js > Open with > Notepad.",
+        "Chỉ sửa chữ nằm giữa hai dấu ngoặc kép, ví dụ \"GỬI: người thương của tôi\" thành \"GỬI: tên người nhận\". Sửa một chỗ này, cả hai kiểu cây thông đều đổi theo.",
+        "Bấm Ctrl + S để lưu, rồi nhấp đúp index.html để xem thử. Bấm Kiểu 1 / Kiểu 2 ở giữa phía trên để đổi kiểu.",
+        "Nén cả thư mục lại và gửi cho người nhận, dặn họ mở file index.html. Muốn gửi thẳng Kiểu 2, thêm #2 vào cuối địa chỉ."
       ]
     }
   ],

@@ -382,6 +382,19 @@ img, svg { display: block; }
 .gift-desc { color: var(--silver-2); font-size: 16px; line-height: 1.6; }
 .gift-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 6px; }
 .btn-md { --h: 42px; padding: 0 18px; font-size: 15px; }
+.gift-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gift-options-label { font-size: 14px; color: var(--silver); margin-right: 4px; }
+.gift-options .opt {
+  --h: 36px; height: var(--h); padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 600 14px/1 var(--font); color: rgba(255, 255, 255, .78);
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14);
+  transition: background-color .3s, color .3s, border-color .3s, transform .35s var(--ease-out);
+}
+.gift-options .opt:hover { border-color: rgba(255, 255, 255, .35); color: var(--white); }
+.gift-options .opt:active { transform: scale(.96); }
+.gift-options .opt[aria-pressed="true"] { color: var(--black); background: var(--white); border-color: var(--white); }
+.gift-shot img.swapping { opacity: .35; filter: blur(3px); }
+.gift-shot img { transition: transform 1.2s var(--ease-out), filter .35s, opacity .35s; }
 .gift-guide { margin-top: 4px; border-top: 1px solid var(--line-dark); padding-top: 14px; }
 .gift-guide summary {
   cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
