@@ -11,50 +11,99 @@
     laptop: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/>',
     github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
     facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
-    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
-    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    arrow: '<path d="M7 17 17 7M8 7h9v9"/>'
   };
+  const setText = (id, t) => { const n = $(id); if (n) n.textContent = t || ''; };
 
+  // ---- basic text ----
   document.title = (P.name ? P.name + ' · ' : '') + 'Trang cá nhân';
-  $('navName').textContent = P.name || 'Trang cá nhân';
-  $('name').textContent = P.name || '';
-  $('role').textContent = (P.roles || []).join('  ·  ');
-  $('lead').textContent = P.lead || '';
-  $('aboutText').textContent = P.about || '';
-  $('contactText').textContent = P.contactText || '';
-  $('footerText').textContent = `© ${new Date().getFullYear()} ${P.name || ''}. ${P.footer || ''}`.trim();
-
+  setText('navName', P.name || 'Trang cá nhân');
+  setText('name', P.name ? P.name + '.' : '');
+  setText('lead', P.lead);
+  setText('aboutText', P.about);
+  setText('contactText', P.contactText);
+  setText('footerText', `© ${new Date().getFullYear()} ${P.name || ''}. ${P.footer || ''}`.trim());
   const badge = $('badge');
   if (P.badge) badge.textContent = P.badge; else badge.remove();
 
+  // large statement: the roles, one per line
+  const st = $('roleStatement');
+  (P.roles || []).forEach((r, i) => { const s = el('span', 'stmt-line' + (i === 0 ? ' grad-text-dark' : ''), r + '.'); st.append(s); });
+
+  // GitHub links (nav CTA + hero) from the GitHub contact, if any
+  const gh = (P.contacts || []).find((c) => c.icon === 'github' && c.url);
+  if (gh) {
+    const cta = $('navCta'); cta.href = gh.url; cta.target = '_blank'; cta.rel = 'noopener noreferrer';
+    cta.innerHTML = svg(ICONS.github, 15) + '<span>GitHub</span>';
+    $('heroGithub').href = gh.url;
+  }
+
+  // ---- stats ----
   const stats = $('stats');
   (P.stats || []).forEach((s) => {
-    const li = el('li', 'stat');
-    li.append(el('b', 'stat-value', String(s.value) + (s.suffix || '')), el('span', 'stat-label', s.label));
+    const li = el('li', 'stat reveal');
+    const b = el('b', 'stat-value'); b.dataset.to = s.value; b.dataset.suffix = s.suffix || ''; b.textContent = String(s.value) + (s.suffix || '');
+    li.append(b, el('span', 'stat-label', s.label));
     stats.append(li);
   });
 
+  // ---- facts ----
   const facts = $('facts');
   (P.facts || []).forEach((f) => {
     const li = el('li', 'fact'); li.append(el('span', 'fact-k', f.k), el('span', 'fact-v', f.v)); facts.append(li);
   });
 
+  // ---- hero centerpiece: floating cards from the projects ----
+  document.querySelectorAll('#stage .float').forEach((card, i) => {
+    const p = (P.projects || [])[i];
+    if (!p) { card.remove(); return; }
+    card.style.setProperty('--accent', p.accent || '#7aa2ff');
+    card.querySelector('.float-ic').innerHTML = svg(ICONS[p.icon] || ICONS.code, 18);
+    card.querySelector('b').textContent = p.title;
+    card.querySelector('small').textContent = (p.tags || []).slice(0, 2).join(' · ');
+  });
+  const code = $('stageCode');
+  if (code) {
+    // each line = list of [tokenClass, text]; '' = plain text
+    const lines = [
+      [['c', '// ' + (P.name ? P.name.toLowerCase() : 'dev') + ' — đang chạy']],
+      [['k', 'const'], ['', ' tools = '], ['s', '[' + (P.projects || []).slice(0, 3).map((p) => `"${p.title}"`).join(', ') + ']']],
+      [['k', 'for'], ['', ' (const t '], ['k', 'of'], ['', ' tools) {']],
+      [['', '  build(t) '], ['c', '// thử trên thiết bị thật']],
+      [['', '  ship(t)']],
+      [['', '}']],
+      [['c', '// ' + ((P.roles || [])[2] || 'làm công cụ cho người khác dùng').toLowerCase()]]
+    ];
+    lines.forEach((ln, i) => {
+      const row = el('div', 'code-line'); row.style.setProperty('--d', i);
+      ln.forEach(([cls, txt]) => row.append(cls ? el('span', 'tok-' + cls, txt) : document.createTextNode(txt)));
+      code.append(row);
+    });
+  }
+
+  // ---- projects: bento grid ----
   const grid = $('projectGrid');
-  (P.projects || []).forEach((p) => {
-    const a = el('article', 'card project reveal'); a.style.setProperty('--accent', p.accent || '#c9a45c');
-    const top = el('div', 'project-top');
-    const ic = el('span', 'project-ic'); ic.innerHTML = svg(ICONS[p.icon] || ICONS.code, 22);
-    top.append(ic, el('h3', '', p.title));
+  (P.projects || []).forEach((p, i) => {
+    const a = el('article', 'tile project reveal' + (i === 0 ? ' tile-wide' : ''));
+    a.style.setProperty('--accent', p.accent || '#7aa2ff');
+    const visual = el('div', 'tile-visual');
+    const orb = el('div', 'tile-orb'); orb.innerHTML = svg(ICONS[p.icon] || ICONS.code, i === 0 ? 44 : 34);
+    visual.append(orb);
+    const body = el('div', 'tile-body');
+    body.append(el('h3', 'tile-title', p.title), el('p', 'tile-desc', p.desc));
     const tags = el('ul', 'tags'); (p.tags || []).forEach((t) => tags.append(el('li', 'tag', t)));
-    const links = el('div', 'project-links');
+    const links = el('div', 'tile-links');
     (p.links || []).forEach((l) => {
       const has = Boolean(l.url);
-      const b = el(has ? 'a' : 'span', 'link-btn' + (has ? '' : ' disabled'), l.label + (has ? ' ↗' : ' (sắp có)'));
-      if (has) { b.href = l.url; b.target = '_blank'; b.rel = 'noopener noreferrer'; }
+      const b = el(has ? 'a' : 'span', 'link-btn' + (has ? '' : ' disabled'), l.label + (has ? '' : ' · sắp có'));
+      if (has) { b.href = l.url; b.target = '_blank'; b.rel = 'noopener noreferrer'; b.insertAdjacentHTML('beforeend', svg(ICONS.arrow, 14)); }
       links.append(b);
     });
-    a.append(top, el('p', 'desc', p.desc), tags, links); grid.append(a);
+    body.append(tags, links);
+    a.append(visual, body);
     if (p.repo) {
       a.classList.add('clickable');
       a.tabIndex = 0; a.setAttribute('role', 'link');
@@ -62,15 +111,20 @@
       const open = () => window.open(p.repo, '_blank', 'noopener,noreferrer');
       a.addEventListener('click', (e) => { if (!e.target.closest('a')) open(); });
       a.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === a) open(); });
+      const hint = el('span', 'tile-hint'); hint.innerHTML = svg(ICONS.github, 14) + '<span>Mở repo</span>'; a.append(hint);
     }
+    grid.append(a);
   });
 
+  // ---- skills ----
   const groups = $('skillGroups');
-  (P.skills || []).forEach((g) => {
-    const box = el('div', 'skill-group reveal'); box.append(el('h3', '', g.group));
+  (P.skills || []).forEach((g, i) => {
+    const box = el('div', 'skill-card reveal');
+    box.append(el('span', 'skill-num', String(i + 1).padStart(2, '0')), el('h3', '', g.group));
     const ul = el('ul', 'skill-list'); g.items.forEach((s) => ul.append(el('li', 'skill-chip', s))); box.append(ul); groups.append(box);
   });
 
+  // ---- contacts ----
   const contacts = $('contactLinks');
   (P.contacts || []).forEach((c) => {
     const has = Boolean(c.url);
@@ -78,6 +132,7 @@
     if (has) { a.href = c.url; if (!c.url.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } }
     const ic = el('span', 'contact-ic'); ic.innerHTML = svg(ICONS[c.icon] || ICONS.link, 20);
     const txt = el('span', 'contact-txt'); txt.append(el('span', 'contact-label', c.label), el('span', 'contact-value', c.value));
-    a.append(ic, txt); contacts.append(a);
+    const go = el('span', 'contact-go'); go.innerHTML = svg(ICONS.arrow, 16);
+    a.append(ic, txt, go); contacts.append(a);
   });
 })();
