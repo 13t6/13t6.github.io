@@ -75,7 +75,7 @@
       [['', '  build(t) '], ['c', '// thử trên thiết bị thật']],
       [['', '  ship(t)']],
       [['', '}']],
-      [['c', '// ' + ((P.roles || [])[2] || 'làm công cụ cho người khác dùng').toLowerCase()]]
+      [['c', '// ' + ((P.roles || [])[2] || 'thử trên thiết bị thật').toLowerCase()]]
     ];
     lines.forEach((ln, i) => {
       const row = el('div', 'code-line'); row.style.setProperty('--d', i);

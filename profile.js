@@ -1,7 +1,7 @@
 window.PROFILE = {
   name: "Hùng",
   badge: "Đang tìm cơ hội việc làm",
-  roles: ["Lập trình ứng dụng với Rust & Tauri", "Tự động hoá quy trình làm video", "Thích làm công cụ cho người khác dùng"],
+  roles: ["Lập trình ứng dụng với Rust & Tauri", "Tự động hoá quy trình làm video", "Thích sáng tạo nhưng lười sáng tạo, thích làm nhưng lười làm, thích mọi thứ nhưng lười"],
   lead: "Mình thích biến những việc lặp đi lặp lại thành công cụ chạy được: từ ứng dụng điều khiển điện thoại trên máy tính đến dây chuyền tự động làm video.",
 
   stats: [
