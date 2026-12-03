@@ -69,6 +69,7 @@ window.PROFILE = {
         "Chỉ sửa chữ nằm giữa hai dấu ngoặc kép, ví dụ \"GỬI: người thương của tôi\" thành \"GỬI: tên người nhận\". Sửa một chỗ này, cả hai kiểu cây thông đều đổi theo.",
         "Bấm Ctrl + S để lưu, rồi nhấp đúp index.html để xem thử. Bấm Kiểu 1 / Kiểu 2 ở giữa phía trên để đổi kiểu.",
         "Nén cả thư mục lại và gửi cho người nhận, dặn họ mở file index.html. Muốn gửi thẳng Kiểu 2, thêm #2 vào cuối địa chỉ.",
+        "Muốn có nhạc nền: chép file .mp3 vào cùng thư mục, rồi ghi đúng tên file vào dòng nhac trong noi-dung.js. Windows hay ẩn đuôi .mp3 nên dễ đổi tên nhầm thành .mp3.mp3; trang đã tự tìm cả trường hợp này.",
         "Lưu ý iPhone: iPhone không chạy được file HTML mở trực tiếp (chỉ hiện chữ trên nền trắng). Với người dùng iPhone, hãy đăng thư mục lên một trang web rồi gửi link https://… để họ mở bằng Safari."
       ]
     }
