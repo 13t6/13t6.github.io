@@ -72,6 +72,24 @@ window.PROFILE = {
         "Muốn có nhạc nền: chép file .mp3 vào cùng thư mục, rồi ghi đúng tên file vào dòng nhac trong noi-dung.js. Windows hay ẩn đuôi .mp3 nên dễ đổi tên nhầm thành .mp3.mp3; trang đã tự tìm cả trường hợp này.",
         "Lưu ý iPhone: iPhone không chạy được file HTML mở trực tiếp (chỉ hiện chữ trên nền trắng). Với người dùng iPhone, hãy đăng thư mục lên một trang web rồi gửi link https://… để họ mở bằng Safari."
       ]
+    },
+    {
+      title: "The Heart of Code",
+      desc: "Một chương trình nhỏ viết riêng cho người ấy: khung code Python gõ từng dòng, rồi trái tim 3D bằng hàng nghìn hạt sáng hiện dần, xoay nhẹ và đập theo nhịp. Có đồng hồ, bộ đếm ngày bên nhau và lời nhắn hiện ra ở cuối. Tự chạy nhẹ hơn trên máy yếu.",
+      tags: ["Tình yêu", "Trái tim 3D", "Sửa chữ ở 1 file", "Thêm nhạc tuỳ ý"],
+      preview: "https://13t6.github.io/qua_tang/xem-truoc/trai-tim-code.jpg",
+      demo: "https://13t6.github.io/qua_tang/trai-tim-code/",
+      download: "https://13t6.github.io/qua_tang/trai-tim-code.zip",
+      source: "https://github.com/13t6/qua_tang/tree/main/trai-tim-code",
+      guide: [
+        "Bấm “Tải về”, rồi giải nén file .zip (chuột phải > Extract All).",
+        "Chuột phải vào file noi-dung.js > Open with > Notepad.",
+        "Chỉ sửa chữ nằm giữa hai dấu ngoặc kép, ví dụ \"My dearest\" thành tên người nhận, và sửa lời nhắn, ngày kỷ niệm (viết năm-tháng-ngày, ví dụ 2024-02-14).",
+        "Bấm Ctrl + S để lưu, rồi nhấp đúp index.html để xem thử. Bấm “Run the program” để chạy.",
+        "Người nhận cũng tự đổi được tên, lời nhắn, ngày ngay trên trang bằng nút bút chì ở góc dưới bên phải.",
+        "Muốn có nhạc nền: chép file .mp3 vào cùng thư mục, rồi ghi đúng tên file vào dòng nhac trong noi-dung.js. Không có nhạc thì nút nhạc tự ẩn.",
+        "Lưu ý iPhone: iPhone không chạy được file HTML mở trực tiếp. Với người dùng iPhone, hãy đăng thư mục lên một trang web rồi gửi link https://… để họ mở bằng Safari. Máy yếu: thêm ?q=low vào cuối địa chỉ để chạy bản nhẹ."
+      ]
     }
   ],
 
