@@ -1,20 +1,18 @@
 window.PROFILE = {
   name: "Hùng",
   badge: "Nhận làm web theo yêu cầu",
-  roles: ["Lập trình ứng dụng với Rust & Tauri", "Tự động hoá quy trình làm video", "Thích sáng tạo nhưng lười sáng tạo, thích làm nhưng lười làm, thích mọi thứ nhưng lười"],
+  roles: ["Làm web và ứng dụng", "Tự động hoá việc lặp lại"],
   lead: "Nhận làm web giới thiệu, web quà tặng, thiệp tặng người thân. Có sẵn mẫu để chọn, hoặc nhắn mình làm riêng cho bạn.",
 
   stats: [
-    { value: 2, suffix: "", label: "dự án chính" },
-    { value: 3, suffix: "", label: "ngôn ngữ: Rust, JavaScript, Python" },
-    { value: 3, suffix: "", label: "hệ điều hành mục tiêu" }
+    { value: 3, suffix: "", label: "dự án" },
+    { value: 2, suffix: "", label: "mẫu quà tặng" }
   ],
 
-  about: "Mình là Hùng, sống ở Thành phố Hồ Chí Minh. Mình thích tự tay làm ra những công cụ dùng được thật: từ ứng dụng điều khiển điện thoại Android trên máy tính đến dây chuyền tự động làm video. Mình học bằng cách làm, thử trên thiết bị thật và sửa cho đến khi nó chạy đúng.",
+  about: "Mình là Hùng, ở TP. Hồ Chí Minh. Mình thích tự làm ra những thứ dùng được thật, thử trên thiết bị thật rồi sửa cho đến khi chạy đúng.",
   facts: [
-    { k: "Đang quan tâm", v: "Ứng dụng desktop, tự động hoá, xử lý video" },
-    { k: "Ngôn ngữ", v: "Tiếng Việt" },
-    { k: "Địa điểm", v: "Thành Phố Hồ Chí Minh" }
+    { k: "Làm gì", v: "Web, ứng dụng, tự động hoá" },
+    { k: "Ở", v: "TP. Hồ Chí Minh" }
   ],
 
   projects: [
@@ -22,7 +20,7 @@ window.PROFILE = {
       title: "UltraSrc",
       accent: "#c9a45c",
       icon: "phone",
-      desc: "Ứng dụng chiếu màn hình điện thoại Android lên máy tính, nhẹ và nhiều tuỳ chỉnh. Có chế độ chơi game bằng chuột và bàn phím: tự viết bộ điều khiển nói chuyện với scrcpy-server để biến phím, chuột thành cảm ứng đa điểm.",
+      desc: "Chiếu màn hình điện thoại Android lên máy tính, có chế độ chơi game bằng chuột và bàn phím.",
       tags: ["Rust", "Tauri 2", "JavaScript", "scrcpy", "Windows · macOS · Linux"],
       links: [{ label: "Mã nguồn", url: "" }, { label: "Tải về", url: "" }]
     },
@@ -30,7 +28,7 @@ window.PROFILE = {
       title: "Dây chuyền làm video tự động",
       accent: "#9b3d4a",
       icon: "film",
-      desc: "Từ tên một sản phẩm đến video dọc hoàn chỉnh: viết kịch bản, tạo giọng đọc, dựng hiệu ứng, trộn âm thanh và kiểm tra quy tắc nền tảng trước khi xuất.",
+      desc: "Từ tên sản phẩm đến video dọc hoàn chỉnh, làm tự động.",
       tags: ["Python", "FFmpeg", "Tự động hoá", "Xử lý âm thanh"],
       links: [{ label: "Xem demo", url: "" }]
     },
@@ -38,7 +36,7 @@ window.PROFILE = {
       title: "Vire",
       accent: "#3f8f7a",
       icon: "laptop",
-      desc: "Ứng dụng tuỳ biến giao diện Windows viết bằng Rust, tích hợp nhiều tính năng giúp màn hình của bạn đẹp và tiện hơn.",
+      desc: "Ứng dụng làm đẹp giao diện Windows, viết bằng Rust.",
       tags: ["Rust", "Windows", "Tuỳ biến giao diện"],
       repo: "https://github.com/13t6/Vire",
       links: [
@@ -94,9 +92,8 @@ window.PROFILE = {
   ],
 
   skills: [
-    { group: "Lập trình", items: ["Rust", "Tauri", "JavaScript", "HTML / CSS", "Python"] },
-    { group: "Công cụ", items: ["Git & GitHub", "FFmpeg", "ADB / scrcpy", "GitHub Actions"] },
-    { group: "Điểm mạnh", items: ["Tự học nhanh", "Làm ra sản phẩm chạy được", "Kiểm tra bằng thử nghiệm thật", "Giải thích rõ ràng"] }
+    { group: "Lập trình", items: ["Rust", "JavaScript", "HTML / CSS", "Python"] },
+    { group: "Công cụ", items: ["Git & GitHub", "FFmpeg"] }
   ],
 
   contactText: "Muốn làm web? Nhắn cho mình.",
