@@ -33,14 +33,6 @@
   const st = $('roleStatement');
   (P.roles || []).forEach((r, i) => { const s = el('span', 'stmt-line' + (i === 0 ? ' grad-text-dark' : ''), r + '.'); st.append(s); });
 
-  // GitHub links (nav CTA + hero) from the GitHub contact, if any
-  const gh = (P.contacts || []).find((c) => c.icon === 'github' && c.url);
-  if (gh) {
-    const cta = $('navCta'); cta.href = gh.url; cta.target = '_blank'; cta.rel = 'noopener noreferrer';
-    cta.innerHTML = svg(ICONS.github, 15) + '<span>GitHub</span>';
-    $('heroGithub').href = gh.url;
-  }
-
   // ---- stats ----
   const stats = $('stats');
   (P.stats || []).forEach((s) => {

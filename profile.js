@@ -1,8 +1,8 @@
 window.PROFILE = {
   name: "Hùng",
-  badge: "Đang tìm cơ hội việc làm",
+  badge: "Nhận làm web theo yêu cầu",
   roles: ["Lập trình ứng dụng với Rust & Tauri", "Tự động hoá quy trình làm video", "Thích sáng tạo nhưng lười sáng tạo, thích làm nhưng lười làm, thích mọi thứ nhưng lười"],
-  lead: "Mình thích biến những việc lặp đi lặp lại thành công cụ chạy được: từ ứng dụng điều khiển điện thoại trên máy tính đến dây chuyền tự động làm video.",
+  lead: "Nhận làm web giới thiệu, web quà tặng, thiệp tặng người thân. Có sẵn mẫu để chọn, hoặc nhắn mình làm riêng cho bạn.",
 
   stats: [
     { value: 2, suffix: "", label: "dự án chính" },
@@ -49,7 +49,7 @@ window.PROFILE = {
   ],
 
   // Web trang trí miễn phí (tab "Quà tặng"). Thêm mẫu mới: chép nguyên một khối { ... } rồi sửa.
-  giftsIntro: "Các trang web trang trí miễn phí: xem thử, tải về, sửa lời chúc bằng Notepad rồi đem tặng. Không cần biết code.",
+  giftsIntro: "Xem thử, tải về, sửa chữ rồi đem tặng. Muốn làm riêng thì nhắn mình, mình nhận làm web hộ.",
   gifts: [
     {
       title: "Cây Thông Neon",
@@ -99,7 +99,7 @@ window.PROFILE = {
     { group: "Điểm mạnh", items: ["Tự học nhanh", "Làm ra sản phẩm chạy được", "Kiểm tra bằng thử nghiệm thật", "Giải thích rõ ràng"] }
   ],
 
-  contactText: "Bạn có việc, dự án hay chỉ muốn trao đổi? Cứ nhắn cho mình.",
+  contactText: "Muốn làm web? Nhắn cho mình.",
   contacts: [
     { label: "GitHub", value: "github.com/13t6", url: "https://github.com/13t6", icon: "github" },
     { label: "Facebook", value: "facebook.com/h13t6", url: "https://www.facebook.com/h13t6", icon: "facebook" }
