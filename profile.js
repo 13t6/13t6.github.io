@@ -88,6 +88,29 @@ window.PROFILE = {
         "Muốn có nhạc nền: chép file .mp3 vào cùng thư mục, rồi ghi đúng tên file vào dòng nhac trong noi-dung.js. Không có nhạc thì nút nhạc tự ẩn.",
         "Lưu ý iPhone: iPhone không chạy được file HTML mở trực tiếp. Với người dùng iPhone, hãy đăng thư mục lên một trang web rồi gửi link https://… để họ mở bằng Safari. Máy yếu: thêm ?q=low vào cuối địa chỉ để chạy bản nhẹ."
       ]
+    },
+    {
+      title: "Bánh Sinh Nhật Neon",
+      desc: "Hàng nghìn hạt sáng xoáy thành cơn lốc rồi ghép lại thành chiếc bánh kem neon ba tầng và con số tuổi, nến tự thắp lửa, kèm tấm thiệp lời chúc và nhạc hộp “Happy Birthday” có sẵn. Chạm vào nến hoặc thổi vào micro để tắt nến, pháo hoa và câu chúc sẽ hiện ra. Có 3 màu để chọn.",
+      tags: ["Sinh nhật", "3 màu", "Thổi nến bằng micro", "Sửa chữ ở 1 file"],
+      options: [
+        { label: "Màu hồng", preview: "https://13t6.github.io/qua_tang/xem-truoc/banh-sinh-nhat-neon.jpg", demo: "https://13t6.github.io/qua_tang/banh-sinh-nhat-neon/" },
+        { label: "Màu xanh", preview: "https://13t6.github.io/qua_tang/xem-truoc/banh-sinh-nhat-neon-xanh.jpg", demo: "https://13t6.github.io/qua_tang/banh-sinh-nhat-neon/#xanh" },
+        { label: "Màu vàng", preview: "https://13t6.github.io/qua_tang/xem-truoc/banh-sinh-nhat-neon-vang.jpg", demo: "https://13t6.github.io/qua_tang/banh-sinh-nhat-neon/#vang" }
+      ],
+      preview: "https://13t6.github.io/qua_tang/xem-truoc/banh-sinh-nhat-neon.jpg",
+      demo: "https://13t6.github.io/qua_tang/banh-sinh-nhat-neon/",
+      download: "https://13t6.github.io/qua_tang/banh-sinh-nhat-neon.zip",
+      source: "https://github.com/13t6/qua_tang/tree/main/banh-sinh-nhat-neon",
+      guide: [
+        "Bấm “Tải về”, rồi giải nén file .zip (chuột phải > Extract All).",
+        "Chuột phải vào file noi-dung.js > Open with > Notepad.",
+        "Chỉ sửa chữ nằm giữa hai dấu ngoặc kép, ví dụ \"GỬI: người thương của tôi\" thành \"GỬI: tên người nhận\". Dòng tuoi là số tuổi hiện trên nến (để trống \"\" thì cắm 5 cây nến thường); dòng mau chọn màu \"hong\", \"xanh\" hoặc \"vang\".",
+        "Bấm Ctrl + S để lưu, rồi nhấp đúp index.html để xem thử. Bấm “Mở quà”, chờ nến sáng rồi chạm vào nến để thổi.",
+        "Nén cả thư mục lại và gửi cho người nhận, dặn họ mở file index.html. Người nhận cũng tự sửa chữ được ngay trên trang bằng nút bút chì (ghi choPhepSua: false để ẩn nút này).",
+        "Nhạc: trang có sẵn bài Happy Birthday kiểu hộp nhạc. Muốn dùng bài của bạn, chép file .mp3 vào cùng thư mục rồi ghi đúng tên file vào dòng nhac trong noi-dung.js.",
+        "Lưu ý iPhone: iPhone không chạy được file HTML mở trực tiếp. Với người dùng iPhone, hãy đăng thư mục lên một trang web rồi gửi link https://… để họ mở bằng Safari. Thổi bằng micro cũng cần link https://. Máy yếu: thêm ?q=low vào cuối địa chỉ để chạy bản nhẹ."
+      ]
     }
   ],
 
